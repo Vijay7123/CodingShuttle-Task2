@@ -70,7 +70,7 @@ public class DepartmentService {
     public boolean deleteDepartmentById(Long id) {
         boolean exists = isDepartmentExists(id);
         if(!exists){
-             throw new DepartmentNotFoundException("Department in nut found with"+id);
+             throw new DepartmentNotFoundException("Department in not found with "+id);
         }
         departmentRepository.deleteById(id);
         return true;

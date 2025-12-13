@@ -54,12 +54,9 @@ public class DepartmentController {
 
     //delete request to delete the department permanently from the database.
     @DeleteMapping("/{deptId}")
-    public ResponseEntity<Boolean> deleteDepartmentById(@PathVariable Long deptId){
-        boolean isDeleted = departmentService.deleteDepartmentById(deptId);
-        if(isDeleted){
-            return ResponseEntity.ok(true);
-        }
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<String> deleteDepartmentById(@PathVariable Long deptId){
+       departmentService.deleteDepartmentById(deptId);
+       return ResponseEntity.ok("Department with id:"+deptId+" is successfully deleted ");
     }
 
 
